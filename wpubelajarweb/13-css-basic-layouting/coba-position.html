@@ -1,0 +1,125 @@
+<!--
+Property position berfungsi untuk mengatur posisi dari elemen di dalam dokumen
+
+secara default,position dari sebuah elemen itu adalah static
+
+kita dapat membuat posisi dari elemen menjadi non-static: relative,absolute,fixed & sticky
+
+memberi positon non-static membuat elemennya seolah olah melayang berada di atas dan berada dimensi dari elemen elemen lain
+
+kita bisa mengatur posisinya dengan bantuan property top,left,bottom dan rifht
+
+position
+    static (itu normal dan standar website normal float)
+    relative
+    absolute
+    fixed
+    sticky
+
+    ketika kita menggerakkan elemen dengan position relative,ruang yang ditempati elemen itu masih ada
+
+    elemen akan bergerak relatif terhadap posisi awalnya
+
+    jika kita memberikan property top:0; dan left:0; maka elemen tidak akan berubah posisinya 
+
+
+
+'-->
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan CSS Position - WPU</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      padding: 50px;
+      background-color: #f0f2f5;
+      color: #333;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 40px;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .box {
+      width: 100px;
+      height: 100px;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      line-height: 100px;
+    }
+
+    .satu {
+      background-color: #BADA55;
+    }
+
+    .dua {
+      background-color: #9b59b6;
+    }
+
+    .tiga {
+      background-color: #f1c40f;
+    }
+
+    .container {
+      border: 8px solid #34495e;
+      width: 324px;
+      height: 324px;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Eksperimen CSS Position</h1>
+
+  <h2>1. Position: Static (Normal Flow)</h2>
+  <div class="box satu">1</div>
+  <div class="box dua">2</div>
+  <div class="box tiga">3</div>
+
+
+  <h2>2. Position: Relative</h2>
+  <div class="box satu">1</div>
+  <div class="box dua">2</div>
+  <div class="box tiga">3</div>
+
+  <h2>3. Position: Absolute (Relatif ke Body)</h2>
+  <div class="box satu">1</div>
+  <div class="box dua">2</div>
+  <div class="box tiga">3</div>
+
+  <h2>4. Position: Absolute (Relatif ke Parent)</h2>
+  <div class="container">
+    <div class="box satu">1</div>
+    <div class="box dua">2</div>
+    <div class="box tiga">3</div>
+  </div>
+
+</body>
+
+</html>
