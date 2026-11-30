@@ -28,6 +28,18 @@ elemen akan bergerak relatif terhadap posisi dan element parents-nya,selama elem
 jika parent-nya memiliki position static maka posisi dari elemen akan relatif pada body 
 jika kita memberi property top:0; dan left:0; maka elemen akan berada di ujung kiri atas dari element parent-nya
 
+Fixed 
+
+Ketika kita menggerakkan elemen dengan position fixed. ruang yang ditempati elemen itu dianggap tidak ada 
+
+elemen akan bergerak relatif terhadap viewport (jendela Browser),Bukan terhadap posisi elemen parent-nya 
+
+Elemen akan tetap diam(terkunci) pada posisinya dan tidak akan ikut berpindah meskipun halaman web sedang di-scroll ke atas maupun ke bawah
+
+jika kita memberi property top:0; dan left:0; maka elemen akan berada di ujung kiri atas dari browser/layar monitor 
+
+Sticky
+Elemen dengan position sticky bersifat hybrid.awalnya mengikuti normal flow (seperti relative) namun akan menempel (seperti fixed) saat layar di-scroll
 '-->
 
 <!DOCTYPE html>
@@ -125,7 +137,20 @@ jika kita memberi property top:0; dan left:0; maka elemen akan berada di ujung k
         right: -50px;
         border-radius: 50%;
     }
-    
+    .coba-fixed {
+        position: fixed;
+        top: 0px;
+
+    }
+
+    /* Fixed itu seperti tombol yang ditempel di layar.
+    Walaupun halaman digeser, tombolnya tetap di tempat yang sama.
+    Kotak lain menganggap tempatnya kosong. */
+
+    .coba-sticky {
+      position: sticky;
+      top: 0;
+    }
   </style>
 </head>
 
@@ -156,6 +181,11 @@ jika kita memberi property top:0; dan left:0; maka elemen akan berada di ujung k
     <div class="box tiga">3</div>
   </div>
 
+  <br>
+    <h2> Fixed </h2>
+  <div class="box satu">1</div>
+  <div class="box dua coba-fixed">Fixed</div>
+  <div class="box tiga">3</div>
+  
 </body>
-
 </html>
