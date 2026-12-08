@@ -1,0 +1,205 @@
+<!--
+FLEXBOX
+
+Flexbox adalah model layout satu dimensi untuk mengatur arah, jarak, dan
+penjajaran item di dalam sebuah container. Disebut satu dimensi karena
+Flexbox mengatur item dalam satu arah pada satu waktu: baris atau kolom.
+
+MAIN AXIS DAN CROSS AXIS
+
+Bayangkan ada beberapa mainan yang sedang disusun:
+- Main axis (sumbu utama) adalah arah utama mainan disusun.
+- Cross axis (sumbu silang) adalah arah yang menyilang main axis.
+
+Arah kedua sumbu bergantung pada nilai flex-direction:
+- row (nilai bawaan): main axis ke samping; cross axis ke atas-bawah.
+- column: main axis ke atas-bawah; cross axis ke samping.
+
+Contoh:
+Jika mainan disusun berjajar dari kiri ke kanan, arah kiri-kanan adalah
+main axis dan arah atas-bawah adalah cross axis. Jika mainan disusun
+bertumpuk dari atas ke bawah, arah atas-bawah menjadi main axis dan
+arah kiri-kanan menjadi cross axis.
+
+MAIN SIZE DAN CROSS SIZE
+
+Kata "size" berarti ukuran:
+- Main size adalah ukuran item searah main axis.
+- Cross size adalah ukuran item searah cross axis.
+
+Contoh:
+- Jika flex-direction: row, main size berarti lebar item dan cross size
+  berarti tinggi item.
+- Jika flex-direction: column, main size berarti tinggi item dan cross
+  size berarti lebar item.
+
+Jadi, saat arah susunan berubah, arah ukuran main dan cross juga ikut
+berubah. Ingat: main size mengikuti main axis, sedangkan cross size
+mengikuti cross axis.
+
+.container {
+  display: flex;
+  flex-direction: row; /* Atur arah main axis */
+  
+  membuat sebuah elemen menjadi flex container, sehingga semua item di dalamnya menjadi flex items. */
+
+  
+}
+-->
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan Flexbox 1 - Container Properties</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif, Arial;
+      background-color: #f1f5f9;
+      color: #334155;
+      padding: 50px;
+      line-height: 1.6;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+
+    h2 {
+      margin-top: 80px;
+      margin-bottom: 20px;
+      border-left: 5px solid #3b82f6;
+      padding-left: 15px;
+      color: #1e40af;
+    }
+
+    p {
+      margin-bottom: 20px;
+      max-width: 800px;
+    }
+
+    .box {
+      width: 150px;
+      height: 150px;
+      color: white;
+      font-weight: bold;
+      font-size: 2rem;
+      text-align: center;
+      line-height: 150px;
+      border: 2px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .satu {
+      background-color: #BADA55;
+    }
+
+    .dua {
+      background-color: #9b59b6;
+    }
+
+    .tiga {
+      background-color: #f1c40f;
+    }
+
+    .empat {
+      background-color: #e67e22;
+    }
+
+    .lima {
+      background-color: #e74c3c;
+    }
+
+    .container {
+      background-color: #fff;
+      border: 4px dashed #cbd5e1;
+      margin-bottom: 20px;
+      min-height: 200px;
+    }
+
+    .container1 {
+      display: flex;
+    }
+    
+  </style>
+</head>
+
+<body>
+  <h1>Mengenal Flexbox Container</h1>
+
+  <h2>1. display: flex</h2>
+  <p>Secara default (Normal Flow), elemen div menumpuk ke bawah. Begitu kita beri <code>display: flex</code>, mereka
+    langsung berjejer ke samping.</p>
+
+  <div class="container container1">
+    <div class="box satu">1</div>
+    <div class="box dua">2</div>
+    <div class="box tiga">3</div>
+  </div>
+
+  <h2>2. flex-direction (Menentukan Sumbu/arah)</h2>
+  <p>Menentukan arah barisan (Main Axis). Ingat: Jika direction berubah, maka fungsi alignment/perataan juga ikut
+    berubah arah!
+  </p>
+
+  <div class="container container2">
+    <div class="box satu">1</div>
+    <div class="box dua">2</div>
+    <div class="box tiga">3</div>
+  </div>
+
+  <h2>3. justify-content (Alignment di Main Axis)</h2>
+  <p>Mengatur bagaimana item berbaris di <strong>Main Axis</strong>. Sangat berguna untuk mendistribusikan ruang kosong.
+  </p>
+
+  <div class="container container3">
+    <div class="box satu">1</div>
+    <div class="box dua">2</div>
+    <div class="box tiga">3</div>
+  </div>
+
+  <h2>4. gap</h2>
+  <p>Dulu kita butuh <code>margin</code> untuk memisahkan kotak. Sekarang cukup gunakan <code>gap</code> di parent-nya.
+    Kelebihannya: tidak ada margin sisa di item terakhir!</p>
+
+  <div class="container container4">
+    <div class="box satu">1</div>
+    <div class="box dua">2</div>
+    <div class="box tiga">3</div>
+  </div>
+
+  <h2>5. align-items (Alignment di Cross Axis)</h2>
+  <p>Mengatur perataan/alignment di <strong>Cross Axis</strong> (tegak lurus dengan arah barisan). Di sini wadah diberi
+    tinggi
+    300px agar terlihat bedanya.</p>
+
+  <div class="container container5">
+    <div class="box satu">1</div>
+    <div class="box dua">2</div>
+    <div class="box tiga">3</div>
+  </div>
+
+  <h2>6. flex-wrap & align-content</h2>
+  <p><code>flex-wrap</code> membuat item pindah ke baris baru. Jika sudah ada multi-baris, kita gunakan
+    <code>align-content</code> untuk mengatur jarak antar tumpukan baris tersebut.
+  </p>
+
+  <div class="container container6">
+    <div class="box satu">1</div>
+    <div class="box dua">2</div>
+    <div class="box tiga">3</div>
+    <div class="box empat">4</div>
+    <div class="box lima">5</div>
+  </div>
+
+</body>
