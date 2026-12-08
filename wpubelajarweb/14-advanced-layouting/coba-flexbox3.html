@@ -169,7 +169,11 @@
       flex-shrink: 0;
     }
 
-    .gallery {}
+    .gallery {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     .gallery-item {
       height: 150px;
@@ -177,6 +181,7 @@
       border-radius: 6px;
       color: white;
       font-weight: bold;
+      flex-grow: 1;
     }
 
     main {}
